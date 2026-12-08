@@ -1,0 +1,647 @@
+<html>
+<head>
+<title> Voltax | Drive Luxury</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90PX;
+    z-index: 1000;
+}
+
+nav {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 8%;
+}
+
+nav h2 {
+    color: lavender;
+    letter-spacing: 2px;
+}
+
+nav h3 {
+    color: lavender;
+    font-size: 1rem;
+    
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+}
+
+nav ul li a:hover {
+    color: red;
+}
+
+.hero{
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.hero::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 1;
+}
+
+.bg-video{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    z-index: 0;
+}
+.content{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 90%;
+    text-align: center;
+    color: white;
+}
+
+.content h1{
+    font-size: 4rem;
+    font-family: Orbitron ;
+}
+.home h1 {
+    font-size: 140px;
+}
+
+.home h3 {
+    font-size: 24px;
+    margin-top: 10px;
+    color: white;
+}
+
+.about, .contact {
+    padding: 100px 10%;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: black;
+}
+
+.about h1 {
+    font-size: 40px;
+    margin-top: 60px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.about p {
+    max-width: 800px;
+    font-size: 18px;
+    line-height: 1.8;
+    color: white;
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+    background-color: black;
+}
+
+footer h4 {
+    color: lavender;
+}
+
+.image-section {
+    display: grid;
+    grid-template-columns: repeat(2 , 1fr);
+    gap: 15px;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.image-section figure{
+    margin: 0;
+}
+
+.image-section a:nth-child(even) {
+    transform: translateY(80px);
+
+}
+.image-section img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: 0.4s;
+    display: block;
+}
+
+.image-section img:hover{
+    transform: scale(0.95);
+}
+
+.image-section a h2{
+    color: rgb(255, 255, 255);
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 8px;
+    text-align: center;
+    text-decoration:underline overline;
+}
+
+.email input {
+    border: 2px solid red;
+    padding: 10px 10px 10px 10px;
+    border-radius: 10px;
+}
+
+.email button {
+    border: 2px solid black;
+    padding: 10px 10px 10px 10px;
+    border-radius: 10px;
+}
+
+.email button:hover {
+    background-color: white;
+    color: white;
+}
+
+.logo img{
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+footer{
+    padding: 60px 10% 20px;
+    background-color: #0a0a0a;
+    border-top: 2px solid rgb(119, 113, 107);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    
+}
+
+.footer-col h2 {
+    color: lavender;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.footer-col h4 {
+    color: lavender;
+    margin-bottom: 15px;
+}
+
+.footer-col p {
+    color: #bbb;
+    margin-bottom: 8px;
+}
+
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 8px; }
+
+.footer-col a {
+    color: #bbb;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-col a:hover { color: red; }
+
+.footer-bottom {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #222;
+    text-align: center;
+}
+
+.footer-bottom p { color: #777; font-size: 14px; }
+
+.contact-sub {
+    color: #bbb;
+    margin: 15px 0 50px;
+}
+
+.contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    width: 100%;
+    max-width: 1000px;
+    text-align: left;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding: 35px;
+    background: #0d0d0d;
+    border: 1px solid #222;
+    border-left: 3px solid red;
+    border-radius: 10px;
+}
+
+.info-item h4 {
+    color: rgb(190, 167, 167);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.info-item p { color: #ddd; }
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    padding: 14px 16px;
+    background: #0d0d0d;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: red;
+    box-shadow: 0 0 12px rgba(255, 0, 0, 0.3);
+}
+
+.contact-form textarea { resize: vertical; }
+
+.contact-form button {
+    padding: 14px;
+    background: rgb(241, 119, 139);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.contact-form button:hover {
+    background: red;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 0, 0, 0.35);
+}
+
+#formNote { color: lavender; font-size: 14px; min-height: 20px; }
+
+@media (max-width: 800px) {
+    .contact-wrap { grid-template-columns: 1fr; }
+}
+
+
+
+
+.split-wrap { background: black; }
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 80vh;
+}
+
+.split.reverse .split-img { order: -1; }
+
+.split-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 8%;
+    text-align: left;
+}
+
+.split-img {
+    background-size: cover;
+    background-position: center;
+    min-height: 350px;
+}
+
+.label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.split-text h2 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.desc {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #ccc;
+    margin-bottom: 40px;
+    max-width: 480px;
+}
+
+.mini { 
+    display: flex; 
+    gap: 40px; }
+.mini div { 
+    max-width: 140px; 
+}
+.mini p { 
+    font-size: 12px; 
+    color: #aaa; 
+    line-height: 1.5; 
+}
+
+.ico {
+    display: block;
+    font-size: 34px;
+    color: #ff4d2e;
+    margin-bottom: 12px;
+}
+
+.nums { 
+    display: flex; 
+    gap: 50px; 
+}
+.nums h3 { 
+    font-size: 26px; 
+    font-weight: normal; 
+}
+
+.dash {
+    display: block;
+    width: 25px;
+    height: 4px;
+    background: #ff4d2e;
+    margin: 15px 0;
+}
+
+.nums p { 
+    font-size: 12px; 
+    color: #aaa; 
+}
+
+@media (max-width: 800px) {
+    .split { grid-template-columns: 1fr; }
+    .split.reverse .split-img { order: 0; }
+    .split-text { padding: 60px 8%; }
+    .split-text h2 { font-size: 30px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">
+    <img src="logo.png" alt="logo" >
+</div>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#collection">Collection</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section id="home" class="hero">
+    <video autoplay muted loop playsinline class="bg-video">
+        <source src="v01.mp4" type="video/mp4">
+        not supported video
+    </video>
+
+<div class="content">
+<h1><span style="color: red;">V</span>OLTAX</h1>
+</section>
+
+<section id="about" class="split-wrap">
+
+  
+  <div class="split">
+    <div class="split-text">
+      <p class="label">WHY Voltax</p>
+      <h2>What is Voltax and Why Do You Want It?</h2>
+      <p class="desc">Voltax is a small collection of hand-picked luxury cars. We keep only the ones we'd be proud to own, so every car you see has a story and a reason to be here.</p>
+
+      <div class="mini">
+        <div>
+          <span class="ico">&#9201;</span>
+          <p>Every car checked by hand before it joins the collection.</p>
+        </div>
+        <div>
+          <span class="ico">&#9733;</span>
+          <p>A personal advisor with you from first visit to delivery.</p>
+        </div>
+      </div>
+    </div>
+    <div class="split-img" style="background-image:url('car02.jpg')"></div>
+  </div>
+
+
+  <div class="split reverse">
+    <div class="split-img" style="background-image:url('car01.jpg')"></div>
+    <div class="split-text">
+      <p class="label">ADVANTAGES</p>
+      <h2>What Can I Expect from Voltax?</h2>
+      <p class="desc">No pressure and no rush. Come see the cars, ask anything, and take your time. We'll handle the paperwork, delivery, and everything after.</p>
+
+      <div class="nums">
+        <div><h3>25+</h3><span class="dash"></span><p>years of experience</p></div>
+        <div><h3>500+</h3><span class="dash"></span><p>happy private clients</p></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<br><br><br>
+<section id="collection" class="image-section" style="background-image:url('car03.jpg')">
+
+<a href="car1.html">
+<img src="car1.jpg">
+<h2>BUGATTI LA VOITURE NOIRE</h2>
+</a>
+   
+<a href="car2.html">
+<img src="car21.jpg" alt="Image 1">
+<h2>Lamborghini Revuelto SV</h2>
+</a>
+  
+<a href="car3.html">
+<img src="car31.jpg" alt="Image 2">
+<h2>Rolls-Royce La Rose Noire Droptail</h2>
+</a>
+    
+<a href="car4.html">
+<img src="car41.jpg" alt="Image 3">
+<h2> Koenigsegg Jesko</h2>
+</a>
+    
+<a href="car5.html">
+<img src="car51.jpg" alt="Image 4">
+<h2>Ferrari 296 Challenge Evo</h2>
+</a>
+       
+<a href="car6.html">
+<img src="car61.jpg" alt="Image 5">
+<h2>Cadillac MAC-26 </h2>
+</a>
+     
+</section>
+
+<section id="contact" class="contact">
+  <h1><span style="color:red">C</span>ontact</h1>
+  <p class="contact-sub">Get in touch with our private client advisors.</p>
+
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <div class="info-item">
+        <h4>Visit</h4>
+        <p> Luxury cars - Marin , Mumbai</p>
+      </div>
+      <div class="info-item">
+        <h4>Call</h4>
+        <p>+91 98765 43210</p>
+      </div>
+      <div class="info-item">
+        <h4>Email</h4>
+        <p>info@Voltax.com</p>
+      </div>
+      <div class="info-item">
+        <h4>Hours</h4>
+        <p>Mon - Sat, 10:00 - 19:00</p>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <input type="text" id="Name" placeholder="Your name">
+      <input type="email" id="Email" placeholder="Your email">
+      <select id="Interest">
+        <option value="">I'm interested in...</option>
+        <option>Private viewing</option>
+        <option>Custom tailoring</option>
+        <option>Purchase inquiry</option>
+        <option>Other</option>
+      </select>
+      <textarea id="message" rows="5" placeholder="Write your message here!"></textarea>
+      <button onclick="sendMessage()">Send Message</button>
+      <p id="formNote"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-col">
+      <h2>Voltax</h2>
+      <p>Experience the art of exceptional driving. Discover premium automobiles, refined quality , and effortless elegance. Where luxury meets the road.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>info@.com</p>
+      <p>+91 98765 43210</p>
+      <p>Gorakhpur - UP , INDIA</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p></p>
+  </div>
+</footer>
+
+
+<script>
+function sendMessage() {
+  const name = document.getElementById('Name').value.trim();
+  const email = document.getElementById('Email').value.trim();
+  const msg = document.getElementById('message').value.trim();
+  const note = document.getElementById('formNote');
+
+  if (!name || !email || !msg) {
+    note.style.color = 'white';
+    note.textContent = 'Please fill in your name, email and message.';
+    return;
+  }
+
+  note.style.color = 'lavender';
+  note.textContent = 'Thank you, ' + name + '. Our advisor will contact you soon.';
+  document.getElementById('Name').value = '';
+  document.getElementById('Email').value = '';
+  document.getElementById('message').value = '';
+}
+</script>
+</body>
+</html>
